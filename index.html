@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
-<meta name="generator" content="ReSpec 37.11.0">
+<meta name="generator" content="ReSpec 37.12.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <style>
 .issue-label{text-transform:initial}.warning>p:first-child{margin-top:0}.warning{border-left-style:solid;border-left-width:.5em;padding:.5em}span.warning{padding:.1em .5em .15em}.issue.closed span.issue-number{text-decoration:line-through}.issue.closed span.issue-number:after{content:" (Closed)";font-size:smaller}#issue-summary li.closed{text-decoration:line-through}#issue-summary li.closed .closed-status{font-size:smaller}.warning{border-color:#f11;border-color:var(--warning-border,#f11);background:#fbe9e9;background:var(--warning-bg,#fbe9e9);color:var(--text,black);border-style:solid;border-width:.2em}.warning-title:before{content:"⚠";float:left;margin-top:-.3em;padding-right:.3em;font-size:1.3em}li.task-list-item{list-style:none}input.task-list-item-checkbox{vertical-align:middle;margin:0 .35em .25em -1.6em}.issue a.respec-gh-label{text-transform:none;border:none;border-radius:4px;margin:0 2px;padding:5px;font-size:10px;font-weight:700;text-decoration:none;display:inline-block;position:relative;bottom:2px}
@@ -18,28 +18,12 @@ dfn{cursor:pointer}.dfn-panel{z-index:35;background:#fff;background:var(--indext
     
 <title>MathML Core</title>
     
-    
-<link href="style.css" rel="stylesheet">
-    
 <style id="respec-mainstyle">
 @keyframes pop{0%{transform:scale(1)}25%{opacity:.75;transform:scale(1.25)}to{transform:scale(1)}}a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}a.bibref{text-decoration:none}.respec-offending-element:target{animation:.25s ease-in-out pop}.respec-offending-element,a[href].respec-offending-element{-webkit-text-decoration:underline wavy red;text-decoration:underline wavy red}@supports not ((-webkit-text-decoration:red wavy underline) or (text-decoration:red wavy underline)){.respec-offending-element:not(pre){display:inline-block}.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}}#references :target{background:#eaf3ff;animation:.4s ease-in-out pop}@media (prefers-color-scheme:dark){#references :target{background:#eaf3ff26}}body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:#eaf3ff26}cite .bibref{font-style:italic}a[href].orcid{padding-left:4px;padding-right:4px}a[href].orcid>svg{margin-bottom:-2px}ul.tof,ol.tof{list-style:none}.caption{margin-top:.5em;font-style:italic}#issue-summary>ul{column-count:2}#issue-summary li{list-style:none}details.respec-tests-details{vertical-align:top;margin-left:1em;display:inline-block}details.respec-tests-details>*{padding-right:2em}details.respec-tests-details[open]{z-index:999999;background-color:#fff;border:thin solid #cad3e2;border-radius:.3em;padding-bottom:.5em;position:absolute}details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;margin-bottom:1em;padding-left:1em;line-height:2em}details.respec-tests-details>ul{width:100%;margin-top:-.3em}details.respec-tests-details>li{padding-left:1em}.self-link:hover{opacity:1;background-color:#0000;text-decoration:none}aside.example .marker>a.self-link{color:inherit}.header-wrapper{align-items:baseline;display:flex}:is(h2,h3,h4,h5,h6):not(:where(#toc>h2,#abstract>h2,#sotd>h2,.head>h2)):has(+a.self-link){position:relative;left:-.5em}:is(h2,h3,h4,h5,h6):not(:where(#toc h2))+a.self-link{color:inherit;opacity:.8;order:-1;font-size:1rem;text-decoration:none;position:relative;left:-1.1em}:is(h2,h3,h4,h5,h6)+a.self-link:before{content:"§"}:is(h2,h3)+a.self-link{top:-.2em}:is(h2,h3)+a.self-link:before{color:var(--heading-text)}@media (max-width:767px){dd{margin-left:0}}#back-to-top{text-align:end}#back-to-top a{box-sizing:border-box;text-align:center;padding-block:.5em;padding-inline:1em;min-width:44px;min-height:44px;padding-block:max(.5em,22px - .5lh);text-decoration:none;display:inline-block}@media print{.removeOnSave,#back-to-top{display:none}}head:not(:has(meta[name=color-scheme][content~=dark]))+body{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body:has(input[name=color-scheme][value=light]:checked){--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body:has(input[name=color-scheme][value=dark]:checked){--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}
 </style>
-    
-<script src="tables/sorttable.js"></script>
-    
-    
-    
-  
-<meta name="color-scheme" content="light">
 <style>
 :root{--assertion-border:#aaa;--assertion-bg:#eee;--assertion-text:black}.assert{border-color:#aaa;border-left-style:solid;border-left-width:.5em;border-color:var(--assertion-border);background:#eee;background:var(--assertion-bg);color:var(--assertion-text);padding:.3em}@media (prefers-color-scheme:dark){:root{--assertion-border:#444;--assertion-bg:var(--borderedblock-bg);--assertion-text:var(--text)}}
 </style>
-<meta name="description" content="This specification defines a core subset of Mathematical Markup
-        Language, or MathML, that is suitable for browser implementation.
-        MathML is a markup language for describing mathematical notation
-        and capturing both its structure and content. The goal of MathML is to
-        enable mathematics to be served, received, and processed on the World
-        Wide Web, just as HTML has enabled this functionality for text.">
 <style>
 .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}head:not(:has(meta[name=color-scheme][content~=dark]))+body .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}body:has(input[name=color-scheme][value=light]:checked) .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}@media (prefers-color-scheme:dark){.hljs{--base:#282c34;--mono-1:#abb2bf;--mono-2:#818896;--mono-3:#5c6370;--hue-1:#56b6c2;--hue-2:#61aeee;--hue-3:#c678dd;--hue-4:#98c379;--hue-5:#e06c75;--hue-5-2:#be5046;--hue-6:#d19a66;--hue-6-2:#e6c07b}}body:has(input[name=color-scheme][value=dark]:checked) .hljs{--base:#282c34;--mono-1:#abb2bf;--mono-2:#818896;--mono-3:#5c6370;--hue-1:#56b6c2;--hue-2:#61aeee;--hue-3:#c678dd;--hue-4:#98c379;--hue-5:#e06c75;--hue-5-2:#be5046;--hue-6:#d19a66;--hue-6-2:#e6c07b}.hljs{color:var(--mono-1,#383a42);background:#fafafa;background:var(--base,#fafafa);padding:.5em;display:block;overflow-x:auto}.hljs-comment,.hljs-quote{color:var(--mono-3,#717277);font-style:italic}.hljs-doctag,.hljs-keyword,.hljs-formula{color:var(--hue-3,#a626a4)}.hljs-section,.hljs-name,.hljs-selector-tag,.hljs-deletion,.hljs-subst{color:var(--hue-5,#ca4706);font-weight:700}.hljs-literal{color:var(--hue-1,#0b76c5)}.hljs-string,.hljs-regexp,.hljs-addition,.hljs-attribute,.hljs-meta-string{color:var(--hue-4,#42803c)}.hljs-built_in,.hljs-class .hljs-title{color:var(--hue-6-2,#9a6a01)}.hljs-attr,.hljs-variable,.hljs-template-variable,.hljs-type,.hljs-selector-class,.hljs-selector-attr,.hljs-selector-pseudo,.hljs-number{color:var(--hue-6,#986801)}.hljs-symbol,.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-title{color:var(--hue-2,#336ae3)}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.hljs-link{text-decoration:underline}
 </style>
@@ -49,6 +33,22 @@ var:hover{cursor:pointer;text-decoration:underline}var.respec-hl{color:var(--col
 <style>
 var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opacity:0;pointer-events:none;transition:opacity .4s;position:absolute;top:-6px;left:50%}var[data-type]:before{content:"";border:6px solid #0000;border-top:4px solid #222;border-bottom-width:0;transform:translate(-50%)}var[data-type]:after{content:attr(data-type);text-align:center;color:#daca88;text-indent:0;background:#222;border-radius:3px;padding:6px;font-family:Dank Mono,Fira Code,monospace;font-style:normal;font-weight:400;transform:translate(-50%)translateY(-100%)}var[data-type]:hover:after,var[data-type]:hover:before{opacity:1}
 </style>
+    
+<link href="style.css" rel="stylesheet">
+    
+    
+<script src="tables/sorttable.js"></script>
+    
+    
+    
+  
+<meta name="color-scheme" content="light">
+<meta name="description" content="This specification defines a core subset of Mathematical Markup
+        Language, or MathML, that is suitable for browser implementation.
+        MathML is a markup language for describing mathematical notation
+        and capturing both its structure and content. The goal of MathML is to
+        enable mathematics to be served, received, and processed on the World
+        Wide Web, just as HTML has enabled this functionality for text.">
 <script id="initialUserConfig" type="application/json">{
   "specStatus": "ED",
   "previousPublishDate": "2023-11-27",
@@ -156,8 +156,8 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     null,
     null
   ],
-  "publishISODate": "2026-12-17T00:00:00.000Z",
-  "generatedSubtitle": "W3C Editor's Draft 17 December 2026"
+  "publishISODate": "2026-12-31T00:00:00.000Z",
+  "generatedSubtitle": "W3C Editor's Draft 31 December 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
@@ -165,7 +165,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     <p class="logos"><a class="logo" href="https://www.w3.org/"><img crossorigin="" alt="W3C" height="48" src="https://www.w3.org/StyleSheets/TR/2021/logos/W3C" width="72">
   </a></p>
     <h1 id="title" class="title">MathML Core</h1> 
-    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-12-17">17 December 2026</time></p>
+    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-12-31">31 December 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -3321,7 +3321,7 @@ mfrac &gt; <span class="hljs-selector-pseudo">:nth-child</span>(<span class="hlj
               first child (the square root).
               Also note these elements only change the font-size within the
               <code><a data-link-type="element" href="#dfn-mroot" class="internalDFN" id="ref-for-dfn-mroot-5">mroot</a></code> index, but it is scaled down more than
-              within the numerator and denumerator of the fraction.
+              within the numerator and denominator of the fraction.
             </p>
             <pre aria-busy="false"><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">math</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">mroot</span>&gt;</span>
@@ -6759,7 +6759,7 @@ mmultiscripts &gt; mprescripts ~ <span class="hljs-selector-pseudo">:nth-child</
         </ul>
 
         <p>The <dfn class="abstract-op" data-dfn-type="abstract-op" id="dfn-algorithm-to-determine-the-category-of-an-operator" tabindex="0" aria-haspopup="dialog" data-export="">algorithm to determine the category of an operator</dfn>
-          (<code>Content</code>, <code>Form</code>) is as folllows:
+          (<code>Content</code>, <code>Form</code>) is as follows:
         </p>
         <ol class="algorithm">
           <li>
